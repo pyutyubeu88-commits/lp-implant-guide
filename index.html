@@ -22,6 +22,8 @@
   gtag('config', 'AW-17593800577');
   /* GA4 page_view is fired from the GTM container (same as the main site) */
   gtag('config', 'G-X33Z5FDGDL', { send_page_view: false });
+  /* 병원 소유 GA4 속성(250601223)으로도 직접 전송 */
+  gtag('config', 'G-E0G1R0LS05');
 </script>
 
 <style>
@@ -446,6 +448,13 @@ function track(eventName, location){
     click_location: location || "unknown",
     page_type: "lp_ani_resin_kr"
   });
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, {
+      send_to: 'G-E0G1R0LS05',
+      click_location: location || "unknown",
+      page_type: "lp_ani_resin_kr"
+    });
+  }
 }
 function showToast(msg){
   var t = document.getElementById('toast');
